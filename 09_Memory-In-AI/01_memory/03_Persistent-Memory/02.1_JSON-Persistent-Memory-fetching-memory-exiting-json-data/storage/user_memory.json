@@ -1,0 +1,14 @@
+{
+    "user_id": "default_user",
+    "profile": {
+        "name": "Anoop",
+        "profession": "Sitecore Developer"
+    },
+    "preferences": {
+        "programming_language": "Python"
+    },
+    "facts": [
+        "Learning AI Agent Development",
+        "Working with Gemini API"
+    ]
+}
