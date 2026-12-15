@@ -6,14 +6,20 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+# Existing persistent memory functions.
 from memory_manager import get_memory, update_memory
+
+# Smart Memory Retrieval Engine modules.
+from retrieval.memory_retriever import retrieve_memories
+from retrieval.context_builder import build_memory_context
+from retrieval.prompt_builder import build_prompt
 
 
 # --------------------------------------------------
 # 1. ENVIRONMENT CONFIGURATION
 # --------------------------------------------------
 
-# Load environment variables from the .env file.
+# Load variables from the .env file.
 load_dotenv()
 
 # Read the Gemini API key.
@@ -22,63 +28,37 @@ api_key = os.getenv("GEMINI_API_KEY")
 if not api_key:
     raise ValueError("GEMINI_API_KEY not found in .env file")
 
-
-# Initialize the Gemini client.
+# Initialize Gemini client.
 client = genai.Client(api_key=api_key)
 
-# Use the model selected for this learning project.
+# Model selected for this learning project.
 MODEL = "gemini-3.5-flash-lite"
 
 
 # --------------------------------------------------
-# 2. LOAD PERSISTENT MEMORY
+# 2. CREATE GEMINI CHAT SESSION
 # --------------------------------------------------
 
-# Read previously stored information from JSON.
-memory = get_memory()
-
-# Convert the memory dictionary into readable JSON.
-memory_context = json.dumps(memory, indent=2, ensure_ascii=False)
-
-# Give Gemini the existing memory as context.
-system_instruction = f"""
-You are a helpful personal AI assistant.
-
-Use the following saved user memory when answering questions.
-
-SAVED USER MEMORY:
-{memory_context}
-
-Instructions:
-- Use saved information when it is relevant.
-- Do not invent personal information.
-- If information is unavailable, ask the user.
-"""
-
-
-# --------------------------------------------------
-# 3. CREATE GEMINI CHAT SESSION
-# --------------------------------------------------
-
-# This chat session maintains short-term conversation history.
+# This session maintains short-term conversation history.
+#
+# We will pass the dynamically generated memory prompt
+# with every user message instead of loading the entire
+# persistent memory into a static system instruction.
 chat = client.chats.create(
-    model=MODEL,
-    config=types.GenerateContentConfig(
-        system_instruction=system_instruction
-    )
+    model=MODEL
 )
 
 
 # --------------------------------------------------
-# 4. AUTOMATIC MEMORY EXTRACTION
+# 3. AUTOMATIC MEMORY EXTRACTION
 # --------------------------------------------------
 
 def extract_memory(user_message):
     """
-    Ask Gemini to identify useful, explicitly shared information
-    from the user's latest message.
+    Ask Gemini to identify useful, explicitly shared
+    long-term information from the latest user message.
 
-    This is a separate API call from the chatbot conversation.
+    This is a separate API call from the chatbot response.
     """
 
     extraction_prompt = f"""
@@ -122,7 +102,7 @@ def extract_memory(user_message):
     }}
     """
 
-    # Ask Gemini to return structured JSON.
+    # Request structured JSON from Gemini.
     response = client.models.generate_content(
         model=MODEL,
         contents=extraction_prompt,
@@ -132,75 +112,175 @@ def extract_memory(user_message):
         )
     )
 
-    # Read the generated JSON response.
+    # Check whether Gemini returned any text.
     if not response.text:
         return None
 
     try:
+        # Convert JSON string into a Python dictionary.
         extracted_memory = json.loads(response.text)
+
         return extracted_memory
 
     except json.JSONDecodeError:
-        print("Memory extraction returned invalid JSON.")
+        print("[Memory] Invalid JSON returned by Gemini.")
         return None
 
 
 # --------------------------------------------------
-# 5. CHAT APPLICATION
+# 4. DISPLAY APPLICATION INFORMATION
 # --------------------------------------------------
 
 print("\n======================================")
-print("       GEMINI MEMORY ASSISTANT")
+print("     SMART MEMORY GEMINI ASSISTANT")
 print("======================================")
 
-print("Persistent memory loaded:")
-print(json.dumps(memory, indent=4, ensure_ascii=False))
+# Display currently stored persistent memory.
+memory = get_memory()
+
+print("\nPersistent memory loaded:")
+print(
+    json.dumps(
+        memory,
+        indent=4,
+        ensure_ascii=False
+    )
+)
 
 print("\nType 'exit' to quit.\n")
 
 
+# --------------------------------------------------
+# 5. MAIN CHAT APPLICATION
+# --------------------------------------------------
+
 while True:
 
-    # Read the user's message.
-    user_input = input("You: ").strip()
+    # Read the user's question.
+    user_input = input("\nYou: ").strip()
 
+    # Exit condition.
     if user_input.lower() == "exit":
         print("Goodbye!")
         break
 
+    # Ignore empty input.
     if not user_input:
         continue
 
     try:
 
         # ------------------------------------------
-        # A. GENERATE CHATBOT RESPONSE
+        # A. LOAD PERSISTENT MEMORY
         # ------------------------------------------
 
-        # Send the message through the existing chat session.
-        # Gemini receives the current conversation history too.
-        response = chat.send_message(user_input)
+        # Read the latest memory from JSON storage.
+        #
+        # We load it for each question so that changes
+        # saved during the previous turn are available.
+        memory = get_memory()
+
+
+        # ------------------------------------------
+        # B. RETRIEVE RELEVANT MEMORIES
+        # ------------------------------------------
+
+        print("\n[Memory] Searching relevant memories...")
+
+        # Pass the complete memory dictionary and
+        # current question to the retrieval engine.
+        #
+        # The retrieval engine:
+        # 1. Extracts keywords.
+        # 2. Flattens nested memory records.
+        # 3. Calculates relevance scores.
+        # 4. Sorts the matching records.
+        # 5. Returns the Top-K relevant memories.
+        retrieved_memories = retrieve_memories(
+            memory_data=memory,
+            query=user_input,
+            top_k=3
+        )
+
+        # Display retrieved records for learning/debugging.
+        print("\n[Memory DEBUG] Retrieved memories:")
+
+        print(
+            json.dumps(
+                retrieved_memories,
+                indent=4,
+                ensure_ascii=False
+            )
+        )
+
+
+        # ------------------------------------------
+        # C. BUILD READABLE MEMORY CONTEXT
+        # ------------------------------------------
+
+        # Convert the retrieved memory records into
+        # readable text for the Gemini prompt.
+        memory_context = build_memory_context(
+            retrieved_memories
+        )
+
+        print("\n[Memory DEBUG] Memory context:")
+        print(memory_context)
+
+
+        # ------------------------------------------
+        # D. BUILD THE FINAL PROMPT
+        # ------------------------------------------
+
+        # Combine:
+        # 1. System instructions.
+        # 2. Relevant retrieved memories.
+        # 3. Current user question.
+        #
+        # The result is a normal Python string.
+        final_prompt = build_prompt(
+            user_query=user_input,
+            memory_context=memory_context
+        )
+
+        print("\n[Prompt] Final prompt prepared.")
+
+
+        # ------------------------------------------
+        # E. SEND PROMPT TO GEMINI
+        # ------------------------------------------
+
+        # Send the dynamically prepared prompt.
+        #
+        # Gemini receives the relevant memory context
+        # along with the user's current question.
+        #
+        # The chat session also maintains short-term
+        # conversation history.
+        response = chat.send_message(final_prompt)
 
         print("\nGemini:", response.text)
 
 
         # ------------------------------------------
-        # B. EXTRACT NEW MEMORY
+        # F. EXTRACT NEW USER MEMORY
         # ------------------------------------------
 
-        print("\n[Memory] Analyzing user message...")
+        print("\n[Memory] Analyzing latest user message...")
 
+        # Ask Gemini to identify useful new information.
         extracted_memory = extract_memory(user_input)
 
         if extracted_memory:
 
-            # Save newly extracted information to JSON.
+            # Merge new information with existing JSON memory.
             updated_memory = update_memory(extracted_memory)
 
             print("[Memory] Persistent memory updated.")
 
-            # Display the latest stored memory for debugging.
-            print("\n[Memory DEBUG]")
+            # Display updated memory for debugging.
+            print("\n[Memory DEBUG] Updated persistent memory:")
+
             print(
                 json.dumps(
                     updated_memory,
@@ -212,7 +292,9 @@ while True:
         else:
             print("[Memory] No new memory extracted.")
 
+
     except Exception as error:
 
-        # Display errors without silently terminating the application.
+        # Catch application errors so the chatbot
+        # does not terminate unexpectedly.
         print("\nApplication error:", error)
