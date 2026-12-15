@@ -1,0 +1,15 @@
+{
+    "user_id": "user_001",
+    "profile": {
+        "name": "Anoop",
+        "profession": "Sitecore Developer",
+        "technologies": [
+            "Python",
+            "Gemini",
+            "Next.js"
+        ]
+    },
+    "preferences": {
+        "response_style": "Detailed explanations"
+    }
+}
