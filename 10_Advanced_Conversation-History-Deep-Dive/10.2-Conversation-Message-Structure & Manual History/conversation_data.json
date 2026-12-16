@@ -1,0 +1,13 @@
+{
+    "conversation_summary": "- **User Name:** Anoop\n- **User Goal:** Learning Python for AI development.\n- **Background:** Has practical experience working on backend projects.\n- **Learning Progress:** \n  - Completed learning/understanding Python fundamentals and lists.\n  - Discussed the next roadmap steps (NumPy/Pandas, APIs for AI, and AI frameworks like FastAPI).",
+    "active_history": [
+        {
+            "role": "user",
+            "content": "what is my name"
+        },
+        {
+            "role": "assistant",
+            "content": "Your name is Anoop!"
+        }
+    ]
+}
