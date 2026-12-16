@@ -1,0 +1,12 @@
+{
+    "folder-color.pathColors": [
+        {
+            "folderPath": "ai_series\\01_Saying_Hello_to_the_API_Under-the-Hood\\",
+            "color": "foldercolorizer.color_5fffd7"
+        },
+        {
+            "folderPath": "ai_series\\02_Core_Concepts\\",
+            "color": "foldercolorizer.color_ff00ff"
+        }
+    ]
+}
