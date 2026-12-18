@@ -9,7 +9,7 @@ from agent import AIAgent
 def main():
 
     print("=" * 45)
-    print("         MY FIRST GEMINI AI AGENT")
+    print("         FIRST GEMINI AI AGENT")
     print("=" * 45)
 
     # Create the AI Agent.
