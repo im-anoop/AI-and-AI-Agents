@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4285F4,100:9B72CB&height=220&section=header&text=Agentic%20AI%20Roadmap&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Phase%203%20to%20Phase%206%20%E2%80%A2%20Gemini%20%E2%80%A2%20Tools%20%E2%80%A2%20Agents%20%E2%80%A2%20RAG&descAlignY=58&descSize=16" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4285F4,100:9B72CB&height=220&section=header&text=From%20Hello%20API%20to%20Agentic%20AI&fontSize=38&fontColor=ffffff&fontAlignY=38&desc=Chapter%2001%20to%20Capstone%20%E2%80%A2%20Gemini%20%E2%80%A2%20Memory%20%E2%80%A2%20Tools%20%E2%80%A2%20Agents%20%E2%80%A2%20RAG&descAlignY=58&descSize=15" width="100%" />
 
 # 🤖 Gemini to Agentic AI
 
-### Function Calling, Tools, AI Agents, Multi-Agent Systems and RAG
+### Gemini API Foundations, Memory, Function Calling, Tools, AI Agents and RAG
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
@@ -15,7 +15,9 @@
 </p>
 
 <p>
-  <a href="#roadmap-overview">Overview</a> •
+  <a href="#journey-so-far">Journey So Far</a> •
+  <a href="#phase-1">Phase 1</a> •
+  <a href="#phase-2">Phase 2</a> •
   <a href="#phase-3">Phase 3</a> •
   <a href="#phase-4">Phase 4</a> •
   <a href="#phase-5">Phase 5</a> •
@@ -26,19 +28,74 @@
 
 ---
 
-<a id="roadmap-overview"></a>
+<a id="journey-so-far"></a>
+
+## 🧭 My Journey So Far
+
+| Folder | Latest Update | When | Status |
+| --- | --- | --- | --- |
+| `01_Saying_Hello_to_the_API_Under-the-Hood` | Again hello | Last week | ✅ Completed |
+| `02_Core_Concepts` | Folder as per chapters | Last week | ✅ Completed |
+| `03_Generate-Content-Config` | Manage folders as per concepts | Last week | ✅ Completed |
+| `04_Tokens_Context_Window_and_API_Cost_Optimization` | Move project files out of venv | Last week | ✅ Completed |
+| `05_Structured_JSON_Output_JSON_Schema_Pydantic` | Core concepts added | Last week | ✅ Completed |
+| `06_Streaming_AI_Response` | Chapter summary added | Last week | ✅ Completed |
+| `07-Exception-Handling-Rate-Limits-&-Retry-Mechanisms` | More concepts added | Last week | ✅ Completed |
+| `08_Conversation-History-&-Chat Sessions` | Added the chat sessions chapter | Last week | ✅ Completed |
+| `09_Managing_Memory_in_AI_Applications_from_the_Beginning` | Manage Memory in AI Applications from the Beginning | Last week | ✅ Completed |
+| `10_Advanced_Conversation-History-Deep-Dive` | Added memory based learning | 5 days ago | ✅ Completed |
+| `11_Gemini-Function-Calling` | Added tool calling | 5 days ago | ✅ Completed |
+| `12.1_Mini Project-Gemini Weather AI Assistant` | API calling added | 5 days ago | ✅ Completed |
+| `12_AI-Tools-External-API-Integration` | API calling added | 5 days ago | ✅ Completed |
+| `13_Tool_Selection` | Markdown added | 4 days ago | ✅ Completed |
+| `14_AI_Agents` | Diagram added | 3 days ago | 🚧 In Progress |
+| `15_Multi-Agent-AI-Assistant` | Multi-agent assistant started | Latest | 🚧 In Progress |
+
+---
 
 ## 🗺️ Roadmap Overview
 
-| Phase | Focus | Chapters | Outcome |
+| Phase | Focus | Chapters | Status |
 | --- | --- | --- | --- |
-| **Phase 3** | Gemini Function Calling & Tools | Chapter 11 to 12 | Gemini can call Python functions and external APIs |
-| **Phase 4** | Agentic AI Development | Chapter 13 to 15 | Build single and multi-agent systems |
-| **Phase 5** | Advanced AI Applications | Chapter 16 to 17 | Build RAG and production-ready AI apps |
-| **Phase 6** | Capstone Projects | Project 1 to 5 | Portfolio-ready end-to-end AI projects |
+| **Phase 1** | Gemini API Foundations | Chapter 01 to 07 | ✅ Completed |
+| **Phase 2** | Conversation History and Memory | Chapter 08 to 10 | ✅ Completed |
+| **Phase 3** | Gemini Function Calling & Tools | Chapter 11 to 12 | ✅ Completed |
+| **Phase 4** | Agentic AI Development | Chapter 13 to 15 | 🚧 In Progress |
+| **Phase 5** | Advanced AI Applications | Chapter 16 to 17 | ⏳ Upcoming |
+| **Phase 6** | Capstone Projects | Project 1 to 5 | ⏳ Upcoming |
 
 > [!TIP]
 > Tick the checkbox after completing each lesson: `- [x]`
+
+---
+
+<a id="phase-1"></a>
+
+## 🌱 Phase 1: Gemini API Foundations
+
+> [!NOTE]
+> **Goal:** Understand how the Gemini API works under the hood and build strong core concepts.
+
+- [x] **01** Saying Hello to the API Under the Hood
+- [x] **02** Core Concepts
+- [x] **03** Generate Content Config
+- [x] **04** Tokens, Context Window and API Cost Optimization
+- [x] **05** Structured JSON Output, JSON Schema and Pydantic
+- [x] **06** Streaming AI Response
+- [x] **07** Exception Handling, Rate Limits & Retry Mechanisms
+
+---
+
+<a id="phase-2"></a>
+
+## 🧠 Phase 2: Conversation History and Memory
+
+> [!NOTE]
+> **Goal:** Build AI applications that remember context, manage chat sessions, and handle memory correctly from the beginning.
+
+- [x] **08** Conversation History & Chat Sessions
+- [x] **09** Managing Memory in AI Applications from the Beginning
+- [x] **10** Advanced Conversation History Deep Dive
 
 ---
 
@@ -51,25 +108,27 @@
 
 ### 📘 Chapter 11: Gemini Function Calling
 
-- [ ] **11.1** What is Function Calling?
-- [ ] **11.2** Understanding Function Declarations
-- [ ] **11.3** Defining Python Functions for Gemini
-- [ ] **11.4** Understanding Tool Calls and Responses
-- [ ] **11.5** Executing Functions Dynamically
-- [ ] **11.6** Handling Multiple Function Calls
-- [ ] **11.7** Error Handling and Validation
-- [ ] **11.8** Building a Function Calling Assistant
+- [x] **11.1** What is Function Calling?
+- [x] **11.2** Understanding Function Declarations
+- [x] **11.3** Defining Python Functions for Gemini
+- [x] **11.4** Understanding Tool Calls and Responses
+- [x] **11.5** Executing Functions Dynamically
+- [x] **11.6** Handling Multiple Function Calls
+- [x] **11.7** Error Handling and Validation
+- [x] **11.8** Building a Function Calling Assistant
 
 ### 📘 Chapter 12: AI Tools & External API Integration
 
-- [ ] **12.1** What Are Tools in AI?
-- [ ] **12.2** Connecting External APIs
-- [ ] **12.3** Weather API Integration
-- [ ] **12.4** Search and Information Retrieval
-- [ ] **12.5** Calculator and Utility Tools
-- [ ] **12.6** Building Custom Python Tools
-- [ ] **12.7** Tool Selection and Execution
-- [ ] **12.8** Building a Multi-Tool AI Assistant
+- [x] **12.1** What Are Tools in AI?
+- [x] **12.2** Connecting External APIs
+- [x] **12.3** Weather API Integration
+- [x] **12.4** Search and Information Retrieval
+- [x] **12.5** Calculator and Utility Tools
+- [x] **12.6** Building Custom Python Tools
+- [x] **12.7** Tool Selection and Execution
+- [x] **12.8** Building a Multi-Tool AI Assistant
+- [x] **12.1 Mini Project:** Gemini Weather AI Assistant
+- [x] **13** Tool Selection
 
 ---
 
@@ -84,6 +143,8 @@
 
 > [!NOTE]
 > **Goal:** Move from a simple AI assistant to autonomous agents that can plan, decide, and execute tasks.
+>
+> **Current Progress:** `14_AI_Agents` and `15_Multi-Agent-AI-Assistant`
 
 ### 📘 Chapter 13: Introduction to AI Agents
 
@@ -174,36 +235,38 @@
 
 ---
 
-## 📁 Suggested Repo Structure
+## 📁 Repo Structure
 
 ```text
 .
-├── phase-3-function-calling-and-tools/
-│   ├── chapter-11-gemini-function-calling/
-│   └── chapter-12-ai-tools-and-apis/
-├── phase-4-agentic-ai/
-│   ├── chapter-13-introduction-to-ai-agents/
-│   ├── chapter-14-advanced-agentic-workflows/
-│   └── chapter-15-multi-agent-systems/
-├── phase-5-advanced-ai-applications/
-│   ├── chapter-16-rag/
-│   └── chapter-17-production-ready-ai/
-└── phase-6-capstone-projects/
-    ├── project-1-personal-ai-assistant/
-    ├── project-2-autonomous-research-agent/
-    ├── project-3-multi-agent-research-system/
-    ├── project-4-rag-knowledge-assistant/
-    └── project-5-end-to-end-agentic-ai/
+├── 01_Saying_Hello_to_the_API_Under-the-Hood/
+├── 02_Core_Concepts/
+├── 03_Generate-Content-Config/
+├── 04_Tokens_Context_Window_and_API_Cost_Optimization/
+├── 05_Structured_JSON_Output_JSON_Schema_Pydantic/
+├── 06_Streaming_AI_Response/
+├── 07-Exception-Handling-Rate-Limits-&-Retry-Mechanisms/
+├── 08_Conversation-History-&-Chat Sessions/
+├── 09_Managing_Memory_in_AI_Applications_from_the_Beginning/
+├── 10_Advanced_Conversation-History-Deep-Dive/
+├── 11_Gemini-Function-Calling/
+├── 12.1_Mini Project-Gemini Weather AI Assistant/
+├── 12_AI-Tools-External-API-Integration/
+├── 13_Tool_Selection/
+├── 14_AI_Agents/
+└── 15_Multi-Agent-AI-Assistant/
 ```
 
 ---
 
 ## 🎓 Final Outcome
 
-After completing Phase 3 to Phase 6, you will be able to:
+After completing this roadmap, you will be able to:
 
+- ✅ Understand the Gemini API deeply, not just use it
+- ✅ Manage tokens, context, cost, streaming, and structured output
+- ✅ Build chat applications with history and memory
 - ✅ Build Gemini apps with function calling and custom tools
-- ✅ Connect AI with external APIs and real-world data
 - ✅ Design single-agent and multi-agent systems
 - ✅ Build RAG applications with vector databases
 - ✅ Deploy production-ready AI applications with FastAPI
