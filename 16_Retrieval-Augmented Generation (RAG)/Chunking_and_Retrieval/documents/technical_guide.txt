@@ -1,0 +1,9 @@
+Python Technical Guide
+
+Python is a high-level programming language.
+
+It is widely used in artificial intelligence,
+machine learning, automation and web development.
+
+Python supports object-oriented programming
+and functional programming.
